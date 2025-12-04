@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הגרלות ישראל</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@800&display=swap" rel="stylesheet">
+<style>
+  /* Reset & font */
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Assistant', sans-serif; }
+  body { background: #f8f9fa; color:#333; min-height:100vh; display:flex; flex-direction:column; align-items:center; text-align:right; }
+
+  /* Header */
+  header { text-align:center; padding:60px 20px; }
+  header h1 { font-size:2.8em; color:#0d3b66; font-weight:800; }
+  header p { font-size:1.2em; color:#0d3b66; margin-top:10px; }
+
+  /* Main Section */
+  main { display:flex; flex-direction:column; align-items:center; width:100%; max-width:450px; }
+
+  /* Form */
+  form { background:#fff; padding:25px; border-radius:15px; width:100%; display:flex; flex-direction:column; gap:15px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+  form input { padding:12px; border-radius:10px; border:1px solid #ccc; font-size:1em; }
+  form button { background:#facc15; color:#0d3b66; font-size:1.2em; padding:12px; border:none; border-radius:15px; cursor:pointer; transition: background 0.2s; font-weight:800; }
+  form button:hover { background:#e6b800; }
+
+  /* Thank you message */
+  #thankyou { 
+    display:none; 
+    text-align:center; 
+    padding:20px; 
+    font-size:1.4em; 
+    color:#0d3b66; 
+    font-weight:800;
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity:0; transform: translateY(20px); }
+    100% { opacity:1; transform: translateY(0); }
+  }
+
+  /* Footer */
+  footer { text-align:center; margin-top:auto; padding:20px; color:#555; font-size:0.9em; width:100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>הגרלות ישראל</h1>
+  <p>ההגרלות הכי שוות בווצאפ – הצטרפו עכשיו!</p>
+</header>
+
+<main>
+  <form id="giveawayForm">
+    <input type="text" placeholder="שם מלא" name="fullname" required>
+    <input type="tel" placeholder="מספר טלפון" name="phone" required>
+    <button type="submit">אישור הרשמה</button>
+  </form>
+
+  <div id="thankyou">תודה! נרשמת בהצלחה להגרלה. תוצאות יפורסמו בקרוב.</div>
+</main>
+
+<footer>
+  ההרשמה חינמית. אנו לא מבקשים תשלום בשום שלב.
+</footer>
+
+<script>
+  const form = document.getElementById('giveawayForm');
+  const thankyou = document.getElementById('thankyou');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.style.display = 'none';
+    thankyou.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
